@@ -1,0 +1,74 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title of the page, shown in the browser tab -->
+    <title>A&N Phone Book</title>
+    <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+  </head>
+<!-- The body contains the main content of the page -->
+  <body>
+  <img class="logo" src="../Logo/Editied_logo.png" alt="A&N Logo" style="display: block; width: 20em; margin: 2em auto 0;">
+  <h1><i>&#65509;ou &hamilt;ave the phone & &#372;e &hamilt;ave the book</i></h1>
+    <div class="pb-container"> <!--This div is the main div container for the entire phone book--!>
+      <!-- Control panel: search box and action buttons -->
+      <div class="pb-controls"> 
+          <!-- Text input for filtering contacts -->
+          <input type="text" id="searchBox" placeholder="Look for contacts...">
+          <!-- Button to open 'Add Contact' modal -->
+          <button id="addContactBtn"><img src="../icons/user-plus-solid.svg" alt="Add new Contact" style="width:1.5em; height:1.5em; vertical-align:text-bottom;"> Add Contact</button>
+          <!-- Button to remove all contacts -->
+          <button id="clearContactsBtn">
+          <img src="../icons/trash-can-regular.svg" alt="Clear All" style="width:1.5em; height:1.5em; vertical-align:text-bottom;">
+          Clear All</button>
+        <!-- Button to toggle alternate styling -->
+        <button id="toggleStyleBtn"><img src="../icons/circle-dot-regular.svg" alt="Toggle Style" style="width:1.5em; height:1.5em; vertical-align:text-bottom;">
+          Toggle Style</button> 
+        <!-- Button to toggle dark mode -->
+      </div>
+      <!-- Dynamic counter showing how many contacts are visible -->
+      <p id="pbCounter">Total: 3 contacts</p>
+      <!-- Header row for contacts list -->
+      <ul class="pb-header"> <!-- Each <li> is a column header -->
+        <li>Image</li>
+        <li>Name</li>
+        <li>Phone</li>
+        <li>Actions</li>
+      </ul>
+      <!-- Message shown when no contacts match the filter -->
+      <p id="pbEmptyMessage" class="hidden">No contacts found.</p>
+      <!-- List of contact entries -->
+      <div id="pbList" class="pb-entries">
+      <!-- Modal overlay for Add/Edit/View contact -->
+      <ul id="pbModal" class="modal hidden">
+        <form id="pbForm">
+          <!-- Title changes to 'Add', 'Edit', or 'View' -->
+          <h2 id="pbFormTitle">Add Contact</h2>
+          <!-- Form fields; IDs used by JS to read/write values -->
+          <input type="text" id="formName" placeholder="Name" required >
+          <input type="text" id="formPhone" placeholder="Phone" required >
+          <input type="text" id="formAddress" placeholder="Address" >
+          <input type="email" id="formEmail" placeholder="Email" >
+          <input type="number" id="formAge" placeholder="Age" >
+          <textarea id="formNotes" placeholder="Notes"></textarea>
+          <input type="text" id="formImage" placeholder="Image URL (optional)">
+          <!-- Buttons inside the modal: Save or Cancel -->
+          <div class="modal-buttons">
+            <button type="submit">Save</button>
+            <button type="button" id="pbCancelBtn">Cancel</button>
+          </div>
+        </form>
+        </ul>
+    </div>  
+    </div>
+        <!-- App footer -->
+      <footer class="pb-footer">
+        <p>Created by Nizar Jarayse & Aiman Khashan</p>
+        <p>&copy; &#174; 2025 A & N</p>
+      </footer>
+    <!-- Link to external JS script -->
+    <script src="./script.js"></script>
+  </body>
+  </html>
